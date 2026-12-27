@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080D18"/>
+      <stop offset="100%" stop-color="#13223D"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00E5C3"/>
+      <stop offset="100%" stop-color="#00A8E8"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFB020"/>
+      <stop offset="100%" stop-color="#FF6B35"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- Outer subtle cockpit ring -->
+  <circle cx="512" cy="512" r="370" fill="none" stroke="#1E3254" stroke-width="28"/>
+  <!-- Active electric teal speedometer arc (225deg to 45deg) -->
+  <path d="M 250 774 A 370 370 0 1 1 774 250" fill="none" stroke="url(#teal)" stroke-width="34" stroke-linecap="round"/>
+  <!-- Amber 500 km warning zone arc -->
+  <path d="M 790 270 A 370 370 0 0 1 774 774" fill="none" stroke="url(#amber)" stroke-width="34" stroke-linecap="round"/>
+  <!-- Center cryptographic shield -->
+  <path d="M 512 248 L 690 318 L 690 508 C 690 640 598 730 512 778 C 426 730 334 640 334 508 L 334 318 Z" fill="#0D182C" stroke="url(#teal)" stroke-width="22" stroke-linejoin="round"/>
+  <!-- Road / Checkmark inside shield -->
+  <path d="M 426 516 L 486 576 L 606 436" fill="none" stroke="#00E5C3" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Odometer digital pill at bottom -->
+  <rect x="372" y="652" width="280" height="54" rx="27" fill="#162847" stroke="#00E5C3" stroke-width="4"/>
+  <text x="512" y="689" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="30" font-weight="700" fill="#FFFFFF" letter-spacing="4">500 KM</text>
+</svg>

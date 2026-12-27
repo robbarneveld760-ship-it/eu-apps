@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CheckProof – Photo inspection &amp; handover reports, sealed with SHA-256</title>
+  <meta name="description" content="CheckProof documents vehicle, property and contractor handovers with a ghost-overlay check-out camera, numbered damage markers, dual signatures and a SHA-256 sealed PDF. Fully offline.">
+  <meta property="og:title" content="CheckProof – Proof of condition, signed by both parties">
+  <meta property="og:description" content="Ghost-overlay check-out camera, numbered damage pins, dual signatures and a SHA-256 sealed PDF. Offline on iPhone.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="CheckProof app icon">CheckProof</a>
+    <nav>
+      <a class="hide-sm" href="#demo">Demo</a>
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#compare">Compare</a>
+      <a class="hide-sm" href="#pricing">Pricing</a>
+      <a class="hide-sm" href="support.html">Support</a>
+      <a class="btn btn-primary btn-sm" href="#download">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">OFFLINE · SHA-256 SEALED · iPHONE &amp; iPAD</span>
+      <h1>Proof of condition, <span>signed by both parties.</span></h1>
+      <p class="lead">Settle deposit disputes before they start. At check-out, the ghost overlay puts the original check-in photo over your camera so every photo matches the same angle. Mark damage with numbered pins, let both parties sign, and share a PDF sealed with SHA-256.</p>
+      <div class="audiences" aria-label="Who CheckProof is for">
+        <span>🚗 Car &amp; van rental</span><span>🏠 Landlords &amp; Airbnb</span><span>🛠️ Contractors</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#download">Download on the App Store</a>
+        <a class="btn btn-ghost" href="#demo">Try the ghost overlay</a>
+      </div>
+      <div class="trust">
+        <span>SHA-256 tamper-evident seal</span>
+        <span>Two on-screen signatures</span>
+        <span>No account, no cloud</span>
+        <span>2 free reports every month</span>
+      </div>
+    </div>
+
+    <div class="demo-card" id="demo">
+      <div class="demo-head">
+        <strong>Rental SUV · Front right</strong>
+        <div class="seg" role="tablist" aria-label="Demo mode">
+          <button id="modeCompare" class="on" role="tab" aria-selected="true">Before / after</button>
+          <button id="modeOverlay" role="tab" aria-selected="false">Ghost overlay</button>
+        </div>
+      </div>
+      <div class="stage compare" id="stage">
+        <img class="scene" src="assets/car-airport.jpg" alt="Pick-up photo of the rental SUV at the airport" style="object-position:50% 50%">
+        <div class="layer-after">
+          <img class="scene" src="assets/car-airport.jpg" alt="Return photo of the rental SUV from the same angle" style="object-position:50% 50%;filter:brightness(.96) saturate(1.05)">
+        </div>
+        <div class="handle" id="handle"></div>
+        <span class="tag l">Check-in</span>
+        <span class="tag r" id="tagRight">Check-out</span>
+      </div>
+      <div class="demo-controls">
+        <div class="slider-row" id="rowCompare">
+          <span>Drag to compare</span>
+          <input type="range" id="split" min="0" max="100" value="50" aria-label="Before / after position">
+        </div>
+        <div class="slider-row" id="rowOverlay" hidden>
+          <span>Overlay opacity</span>
+          <input type="range" id="opacity" min="0" max="80" value="45" aria-label="Ghost overlay opacity">
+          <output id="opacityOut">45%</output>
+        </div>
+        <div class="callouts">
+          <div class="callout"><b style="background:#10b981">✓</b> Same angle as pick-up · GPS + UTC timestamp saved</div>
+          <div class="callout"><b style="background:#f97316">1</b> Pre-existing · bumper scuff, lower front bumper</div>
+          <div class="callout"><b style="background:#fb7185">2</b> Pre-existing · alloy rim curb scrape</div>
+        </div>
+        <p class="demo-note" id="demoNote">Slide to compare pick-up and return. Damage recorded at pick-up stays marked as pre-existing, so it is never charged twice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="templates">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Templates</div>
+      <h2>One app for every handover</h2>
+      <p>Each template comes with the right photo areas, readings and checklist, so a complete inspection takes minutes.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="icon blue">🚗</div><h3>Vehicle rental</h3><p>For independent car and van rental companies.</p>
+        <ul><li>Front, rear, sides, wheels, interior, dashboard, trunk</li><li>Odometer, fuel level, keys, deposit</li><li>Documents, spare wheel, lights checklist</li></ul></div>
+      <div class="card"><div class="icon">🏠</div><h3>Property &amp; Airbnb</h3><p>For landlords, hosts and property managers.</p>
+        <ul><li>Entrance, living room, kitchen, bedroom, bathroom, balcony</li><li>Electricity, gas and water meter readings</li><li>Keys, deposit, smoke detectors, inventory</li></ul></div>
+      <div class="card"><div class="icon amber">🛠️</div><h3>Contractor handover</h3><p>For builders, installers and their clients.</p>
+        <ul><li>Work areas, installations, site cleanliness</li><li>Snag list with numbered markers</li><li>Completion checklist, manuals, keys</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">How it works</div>
+      <h2>From check-in to sealed report in four steps</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card"><div class="step-n">STEP 1</div><div class="icon">📷</div><h3>Check-in photos</h3><p>Photograph every area and record readings. Mark existing damage so it is never charged twice.</p></div>
+      <div class="card"><div class="step-n">STEP 2</div><div class="icon">👻</div><h3>Ghost-overlay check-out</h3><p>The check-in photo floats over the live camera at 0–80% opacity, so the return photo matches the exact same angle.</p></div>
+      <div class="card"><div class="step-n">STEP 3</div><div class="icon coral">📍</div><h3>Numbered damage pins</h3><p>Tap a photo to place pins with severity and notes. Dictate notes by voice when your hands are busy.</p></div>
+      <div class="card"><div class="step-n">STEP 4</div><div class="icon">✍️</div><h3>Sign &amp; seal</h3><p>Both parties sign on screen. One tap creates the timestamped, GPS-tagged PDF with a SHA-256 seal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="seal">
+  <div class="wrap seal">
+    <div>
+      <div class="kicker">Tamper-evident</div>
+      <h2 style="font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em;line-height:1.1">A report nobody can quietly change</h2>
+      <p style="color:var(--muted);font-size:17.5px">When both parties sign, CheckProof calculates a SHA-256 code from every photo, marker, reading, signature, timestamp and location. The code and a QR code are printed on the PDF. If anything changes later, the recomputed code no longer matches, and anyone can check it in the Archive &amp; Verify tab.</p>
+      <ul style="color:#cbd5e1;padding-left:18px">
+        <li>Before/after photo pairs with pin callouts</li>
+        <li>Readings with check-in / check-out differences</li>
+        <li>Both signatures with date and time</li>
+        <li>Share by Mail, WhatsApp or AirDrop</li>
+      </ul>
+    </div>
+    <div>
+    <div class="pdf" id="reportPreview" aria-label="Example sealed PDF report">
+      <div class="band"><div><small>CHECKPROOF</small><h4>Inspection &amp; Handover Report</h4><div style="opacity:.75">Vehicle rental · AB-482-K</div></div><span class="pill">SEALED</span></div>
+      <div class="body">
+        <div class="lbl">Photo evidence · pick-up / return</div>
+        <div class="pair">
+          <div style="position:relative"><img class="scene" src="assets/car-airport.jpg" alt="Pick-up photo of the rental SUV" style="object-position:50% 50%"></div>
+          <div style="position:relative"><img class="scene" src="assets/car-damage-closeup.jpg" alt="Return photo showing bumper scuff and alloy rim scrape" style="object-position:50% 60%"><span class="pin orange" style="left:42%;top:78%;width:18px;height:18px;font-size:9px">1</span><span class="pin coral" style="left:81.5%;top:77%;width:18px;height:18px;font-size:9px">2</span></div>
+        </div>
+        <div class="lbl">Readings</div>
+        <table>
+          <tr><td>Odometer</td><td class="r">48,210 km</td><td class="r">48,612 km</td><td class="r" style="color:#64748b">+402 km</td></tr>
+          <tr><td>Fuel level</td><td class="r">100%</td><td class="r">75%</td><td class="r" style="color:#64748b">−25%</td></tr>
+          <tr><td>Deposit</td><td class="r">€750</td><td class="r">€750</td><td class="r" style="color:#64748b">—</td></tr>
+        </table>
+        <div class="lbl">Damage marker summary · 2 pre-existing · 0 new</div>
+        <table class="dmg">
+          <tr><th>#</th><th>Area</th><th>Severity</th><th>Status</th><th>Note</th></tr>
+          <tr class="dmg-row" data-pin="1"><td><span class="dot" style="background:#f97316">1</span></td><td>Front left</td><td>Minor</td><td class="new" style="color:#2563eb">Pre-existing</td><td>Bumper scuff, lower front bumper</td></tr>
+          <tr class="dmg-row" data-pin="2"><td><span class="dot" style="background:#fb7185">2</span></td><td>Front left</td><td>Minor</td><td class="new" style="color:#2563eb">Pre-existing</td><td>Alloy rim curb scrape</td></tr>
+        </table>
+        <div class="lbl">Signatures</div>
+        <div class="sigs">
+          <div class="sig"><svg viewBox="0 0 340 100"><path d="M40 70 C50 10 110 20 110 60 C110 90 140 80 150 65 C180 30 200 80 230 50 C260 20 280 80 300 60" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/></svg></div>
+          <div class="sig"><svg viewBox="0 0 340 100"><path d="M40 60 C70 90 90 10 130 50 C150 70 170 30 210 55 C240 72 260 30 300 50" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+      <div class="sealbox"><div><small>SHA-256 INTEGRITY SEAL</small><br><code>CP1-7A3E-91C0-4B2D-88F1-0C6A-E5D7-2B94-F013-6E8C-A1D5-39B7-C204-7F6E-1A9B-D3C8-50E2</code></div><div class="qr" aria-hidden="true"></div></div>
+    </div>
+    <div class="preview-actions">
+      <button class="btn btn-ghost btn-sm" id="verifyBtn" type="button">Verify seal</button>
+      <button class="btn btn-ghost btn-sm" id="tamperBtn" type="button">Simulate a later edit</button>
+      <span class="verify-result" id="verifyResult" role="status"></span>
+    </div>
+    <p class="fineprint" style="margin-top:8px">Interactive preview. Hover or tap a row in the damage summary to highlight its marker on the photo.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="alt" id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Compare</div>
+      <h2>Pro features without the enterprise price tag</h2>
+      <p>Business photo-documentation platforms such as CompanyCam sell team plans from about $79 to $299 per month. Single-purpose handover apps such as ÜbergabePro charge per report but focus on one language and one sector. CheckProof covers vehicles, property and contractor handovers in 12 languages, offline.</p>
+    </div>
+        <div class="cmp-cards">
+      <div class="cmp-card us"><h3>CheckProof</h3><p class="cmp-price"><strong>€2.99</strong> single report · <strong>€49.99/yr</strong> Pro (≈ €4.17/mo) · <strong>€79.99</strong> lifetime</p><ul><li class="yes">✓ Ghost-overlay check-out camera</li><li class="yes">✓ Numbered damage markers + voice notes</li><li class="yes">✓ Dual on-screen signatures</li><li class="yes">✓ SHA-256 seal + QR verification</li><li class="yes">✓ Vehicle, property &amp; contractor templates</li><li class="yes">✓ Fully offline, no account</li><li>12 languages</li></ul></div>
+      <div class="cmp-card"><h3>CompanyCam <small>team photo SaaS</small></h3><p class="cmp-price">From about $79/month, up to $299/month</p><ul><li class="no">— No ghost-overlay camera</li><li>Photo annotations</li><li class="no">— No dual on-screen signatures</li><li class="no">— No SHA-256 seal</li><li>Construction focus</li><li class="no">Cloud account</li><li>Multiple languages</li></ul></div>
+      <div class="cmp-card"><h3>ÜbergabePro <small>German handover app</small></h3><p class="cmp-price">€2.99 per protocol or €29.99/year</p><ul><li class="no">— No ghost-overlay camera</li><li>Notes</li><li class="yes">✓ Dual on-screen signatures</li><li class="no">— No SHA-256 seal</li><li>Property only</li><li class="yes">✓ Fully offline</li><li>German</li></ul></div>
+    </div>
+<div class="table-scroll">
+      <table class="compare">
+        <thead>
+          <tr><th></th><th class="us">CheckProof</th><th>CompanyCam<br><small>team photo SaaS</small></th><th>ÜbergabePro<br><small>German handover app</small></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Price</td><td class="us"><strong>€2.99</strong> single report<br><strong>€49.99/yr</strong> Pro (≈ €4.17/mo)<br><strong>€79.99</strong> lifetime</td><td>From about $79/month<br><small>up to $299/month</small></td><td>€2.99 per protocol<br><small>or €29.99/year</small></td></tr>
+          <tr><td>Ghost-overlay check-out camera</td><td class="us yes">✓ Same angle before/after</td><td class="no">—</td><td class="no">—</td></tr>
+          <tr><td>Numbered damage markers + voice notes</td><td class="us yes">✓</td><td>Annotations</td><td>Notes</td></tr>
+          <tr><td>Dual on-screen signatures</td><td class="us yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>SHA-256 tamper-evident seal</td><td class="us yes">✓ + QR verification</td><td class="no">—</td><td class="no">—</td></tr>
+          <tr><td>Vehicle, property &amp; contractor templates</td><td class="us yes">✓ All three</td><td>Construction focus</td><td>Property only</td></tr>
+          <tr><td>Works fully offline, no account</td><td class="us yes">✓</td><td class="no">Cloud account</td><td class="yes">✓</td></tr>
+          <tr><td>Languages</td><td class="us">12</td><td>Multiple</td><td>German</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fineprint">Competitor details based on publicly listed plans and App Store pages, December 2026. Prices and features may change; check each provider for current information.</p>
+  </div>
+</section>
+
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Pricing</div>
+      <h2>Start free. Upgrade when handovers become routine.</h2>
+      <p>No account needed. Purchases are handled by the App Store.</p>
+    </div>
+    <div class="price-grid">
+      <div class="card price"><h3>Free</h3><div class="amt">€0</div><div class="per">2 reports per month</div><ul><li>All templates &amp; ghost overlay</li><li>Damage pins &amp; voice notes</li><li>Subtle “Verified with CheckProof” footer</li></ul></div>
+      <div class="card price"><h3>Single report</h3><div class="amt">€2.99</div><div class="per">one-time</div><ul><li>One report without footer</li><li>Ideal for occasional handovers</li></ul></div>
+      <div class="card price featured"><span class="badge">Best value</span><h3>Pro yearly</h3><div class="amt">€49.99</div><div class="per">per year · ≈ €4.17 / month · or €6.99 monthly</div><ul><li>Unlimited reports</li><li>No footer</li><li>Your company logo on every PDF</li></ul></div>
+      <div class="card price"><h3>Pro lifetime</h3><div class="amt">€79.99</div><div class="per">one-time</div><ul><li>Everything in Pro</li><li>Pay once, keep forever</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">FAQ</div><h2>Questions, answered</h2></div>
+    <details open><summary>Does CheckProof upload my photos?</summary><p>No. Reports, photos, signatures and PDFs stay on your device. You decide if and how to share a PDF.</p></details>
+    <details><summary>Does it work without internet?</summary><p>Yes. The camera, damage markers, signatures, seal and PDF generation all work offline. Voice notes use on-device speech recognition where available.</p></details>
+    <details><summary>Is the SHA-256 seal a legal signature?</summary><p>The seal proves that a report has not changed since it was sealed. It is not a qualified electronic signature under eIDAS; it is strong supporting evidence alongside the on-screen signatures, timestamp and location.</p></details>
+    <details><summary>Can I verify a report someone sent me?</summary><p>Open Archive &amp; Verify on the device that created the report, then paste or scan the code from the PDF. CheckProof recomputes the seal and shows whether the report is unchanged.</p></details>
+    <details><summary>Does it work on iPad?</summary><p>Yes, CheckProof runs on iPhone and iPad with iOS 17 or iPadOS 17 or later.</p></details>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="final">
+      <h2>End “that scratch was already there”.</h2>
+      <p>Document the handover once, properly, and keep the proof.</p>
+      <a class="btn btn-primary" href="#pricing">See plans &amp; pricing</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 CheckProof · Rob Barneveld</span>
+    <span><a href="privacy.html">Privacy</a><a href="support.html">Support</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var split = document.getElementById('split');
+  var opacity = document.getElementById('opacity');
+  var out = document.getElementById('opacityOut');
+  var modeCompare = document.getElementById('modeCompare');
+  var modeOverlay = document.getElementById('modeOverlay');
+  var rowCompare = document.getElementById('rowCompare');
+  var rowOverlay = document.getElementById('rowOverlay');
+  var tagRight = document.getElementById('tagRight');
+  var note = document.getElementById('demoNote');
+
+  function setSplit(v) { stage.style.setProperty('--split', v + '%'); split.value = v; }
+  function setOpacity(v) { stage.style.setProperty('--ov', (v / 100).toFixed(2)); opacity.value = v; out.textContent = v + '%'; }
+  setSplit(50); setOpacity(45);
+
+  split.addEventListener('input', function () { setSplit(+split.value); });
+  opacity.addEventListener('input', function () { setOpacity(+opacity.value); });
+
+  function setMode(overlay) {
+    stage.classList.toggle('overlay', overlay);
+    stage.classList.toggle('compare', !overlay);
+    modeOverlay.classList.toggle('on', overlay);
+    modeCompare.classList.toggle('on', !overlay);
+    modeOverlay.setAttribute('aria-selected', overlay);
+    modeCompare.setAttribute('aria-selected', !overlay);
+    rowOverlay.hidden = !overlay;
+    rowCompare.hidden = overlay;
+    tagRight.textContent = overlay ? 'Check-in ghost' : 'Check-out';
+    note.textContent = overlay
+      ? 'This is what you see in the app at check-out: the check-in photo laid over the live view. Adjust opacity from 0 to 80% and line up the edges.'
+      : 'Slide to compare pick-up and return. Damage recorded at pick-up stays marked as pre-existing, so it is never charged twice.';
+  }
+  modeCompare.addEventListener('click', function () { setMode(false); });
+  modeOverlay.addEventListener('click', function () { setMode(true); });
+
+  var dragging = false;
+  function posToSplit(e) {
+    var r = stage.getBoundingClientRect();
+    var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    return Math.max(0, Math.min(100, Math.round(x / r.width * 100)));
+  }
+  stage.addEventListener('pointerdown', function (e) { if (!stage.classList.contains('compare')) return; dragging = true; setSplit(posToSplit(e)); });
+  window.addEventListener('pointermove', function (e) { if (dragging) setSplit(posToSplit(e)); });
+  window.addEventListener('pointerup', function () { dragging = false; });
+})();
+
+(function () {
+  var result = document.getElementById('verifyResult');
+  var seal = document.querySelector('#reportPreview .sealbox');
+  document.getElementById('verifyBtn').addEventListener('click', function () {
+    result.textContent = '✓ Authentic · unchanged since sealing';
+    result.className = 'verify-result ok';
+    if (seal) seal.classList.remove('bad');
+  });
+  document.getElementById('tamperBtn').addEventListener('click', function () {
+    result.textContent = '✕ Changed after sealing · recomputed code does not match';
+    result.className = 'verify-result bad';
+    if (seal) seal.classList.add('bad');
+  });
+  document.querySelectorAll('.dmg-row').forEach(function (row) {
+    function on() { document.querySelectorAll('.pin').forEach(function (p) { if (p.textContent.trim() === row.dataset.pin) p.classList.add('hot'); }); row.classList.add('hot'); }
+    function off() { document.querySelectorAll('.pin').forEach(function (p) { p.classList.remove('hot'); }); row.classList.remove('hot'); }
+    row.addEventListener('mouseenter', on); row.addEventListener('mouseleave', off);
+    row.addEventListener('click', function () { row.classList.contains('hot') ? off() : on(); });
+  });
+})();
+</script>
+</body>
+</html>

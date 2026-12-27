@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripProof EU — Save €4,000+/yr in Tax-Proof EU Mileage Tracking (No OBD Dongle)</title>
+  <meta name="description" content="Skip the €300/yr OBD dongle. Auto-track trips via Bluetooth/CarPlay, lock your odometer with Vision OCR + SHA-256 hash chain, and calculate NL Bijtelling & DE 1%-Regel savings." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="icon.svg" alt="TripProof EU Icon" />
+        <span>TripProof EU</span>
+      </a>
+      <nav>
+        <a href="#calculator">Tax Calculator</a>
+        <a href="#compare">vs. Vimcar &amp; MileIQ</a>
+        <a href="#pricing">Pricing</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge">Jan 1 Tax-Year Ready · NL Belastingdienst &amp; DE Finanzamt GoBD</span>
+      <h1>Save €4,000+/yr on Company-Car Taxes. Zero OBD Dongle.</h1>
+      <p>Trips start automatically via Bluetooth or CarPlay, weekly dashboard photo OCR seals your logbook with a SHA-256 hash chain, and you pay <strong>€3.33/mo</strong> instead of €300+/yr for hardware boxes.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="#pricing">Start 14-Day Free Trial</a>
+        <a class="btn-secondary" href="#calculator">Calculate Your Tax Savings</a>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-item"><span>✓</span>€0 Hardware · Bluetooth/CarPlay</div>
+        <div class="trust-item"><span>✓</span>SHA-256 GoBD Audit Trail</div>
+        <div class="trust-item"><span>✓</span>85% Cheaper Than Vimcar</div>
+        <div class="trust-item"><span>✓</span>100% On-Device Privacy</div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section">
+      <h2 class="section-title">Free NL Bijtelling (500 km) &amp; DE 1%-Regel vs. Fahrtenbuch Calculator</h2>
+      <p class="section-sub">Check your exact annual savings before January 1 — updated for NL EV/ICE caps and German 0.25% / 0.5% / 1% BLP rules.</p>
+
+      <div class="calc-shell">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-nl" onclick="switchMode('nl')">NL · Belastingdienst (500 km Bijtelling)</button>
+          <button class="tab-btn" id="tab-de" onclick="switchMode('de')">DE · Finanzamt (1%-Regel vs. Fahrtenbuch)</button>
+        </div>
+
+        <div id="panel-nl" class="calc-grid">
+          <div>
+            <div class="field">
+              <label>Cataloguswaarde / List Price (€)</label>
+              <input type="number" id="nl-price" value="52000" min="5000" step="1000" oninput="calcNL()" />
+            </div>
+            <div class="field">
+              <label>Powertrain</label>
+              <select id="nl-power" onchange="calcNL()">
+                <option value="ICE">ICE / Hybrid (22%)</option>
+                <option value="EV" selected>Electric EV (17% up to €30k, 22% above)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Private km driven this year (Limit: 500 km)</label>
+              <input type="number" id="nl-km" value="185" min="0" max="1000" step="10" oninput="calcNL()" />
+            </div>
+            <div class="field">
+              <label>Marginal Income Tax Bracket (%)</label>
+              <select id="nl-tax" onchange="calcNL()">
+                <option value="0.3697">36.97% (Box 1 lower)</option>
+                <option value="0.495" selected>49.50% (Box 1 top)</option>
+              </select>
+            </div>
+          </div>
+          <div class="result-box">
+            <div style="font-size:0.82rem;color:var(--muted);text-transform:uppercase;font-weight:700;">Estimated Annual Net Tax Savings</div>
+            <div class="big-number" id="nl-savings">€4,920 / yr</div>
+            <div id="nl-status" style="font-weight:700;color:var(--teal);">SAFE · 315 km remaining under 500 km limit</div>
+            <div class="bar-track"><div class="bar-fill" id="nl-bar" style="width:37%;"></div></div>
+            <div id="nl-gross" style="font-size:0.9rem;color:var(--muted);">Gross bijtelling avoided: €9,940 / yr</div>
+            <a id="nl-cta" class="btn-primary" style="text-align:center;margin-top:6px;" href="#pricing">Protect €4,920/yr for €3.33/mo →</a>
+          </div>
+        </div>
+
+        <div id="panel-de" class="calc-grid" style="display:none;">
+          <div>
+            <div class="field">
+              <label>Bruttolistenpreis / BLP (€)</label>
+              <input type="number" id="de-blp" value="65000" min="10000" step="1000" oninput="calcDE()" />
+            </div>
+            <div class="field">
+              <label>Antrieb / Powertrain</label>
+              <select id="de-power" onchange="calcDE()">
+                <option value="ICE" selected>Verbrenner / ICE (1.0%)</option>
+                <option value="PHEV">Plug-in Hybrid / PHEV (0.5%)</option>
+                <option value="EV">Elektro / EV (0.25% ≤ €70k, else 0.5%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Entfernung Wohnung–Arbeit (km, one-way) &amp; Tax Rate</label>
+              <div style="display:flex;gap:10px;">
+                <input type="number" id="de-commute" value="20" min="0" max="200" oninput="calcDE()" />
+                <select id="de-tax" onchange="calcDE()">
+                  <option value="0.35">35% Tax</option>
+                  <option value="0.42" selected>42% Tax</option>
+                  <option value="0.45">45% Tax</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Annual Vehicle Costs (€) &amp; Private Share (%)</label>
+              <div style="display:flex;gap:10px;">
+                <input type="number" id="de-cost" value="11000" min="2000" step="500" oninput="calcDE()" />
+                <input type="number" id="de-share" value="12" min="1" max="90" oninput="calcDE()" />
+              </div>
+            </div>
+          </div>
+          <div class="result-box">
+            <div style="font-size:0.82rem;color:var(--muted);text-transform:uppercase;font-weight:700;">Recommended Method</div>
+            <div class="big-number" id="de-savings">Save €4,687 / yr</div>
+            <div id="de-rec" style="font-weight:700;color:var(--teal);">Fahrtenbuch wins vs. 1%-Regel</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:0.8rem;color:var(--muted);">1%-Regel vs. Fahrtenbuch Taxable Base</div>
+              <div class="bar-track"><div class="bar-fill" id="de-bar-1" style="width:100%;background:var(--amber);"></div></div>
+              <div class="bar-track"><div class="bar-fill" id="de-bar-fb" style="width:11%;background:var(--teal);"></div></div>
+            </div>
+            <div id="de-breakdown" style="font-size:0.9rem;color:var(--muted);">1%-Regel: €12,480/yr · Fahrtenbuch: €1,320/yr</div>
+            <a id="de-cta" class="btn-primary" style="text-align:center;margin-top:4px;" href="#pricing">Lock in €4,687/yr for €3.33/mo →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section">
+      <h2 class="section-title">TripProof EU vs. Legacy Trackers</h2>
+      <p class="section-sub">Built from day one for European tax authorities — without hardware lock-in or US-centric gaps.</p>
+      <div style="overflow-x:auto;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>TripProof EU</th>
+              <th>Vimcar (DE)</th>
+              <th>MileIQ (US)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Annual Price</td>
+              <td class="win">€39.99/yr (€3.33/mo)</td>
+              <td>€300+/yr</td>
+              <td>$108–$168/yr</td>
+            </tr>
+            <tr>
+              <td>OBD-II Dongle Required?</td>
+              <td class="win">No (Bluetooth / CarPlay)</td>
+              <td>Yes (Hardware box)</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>NL 500 km Bijtelling Gauge</td>
+              <td class="win">Live + 350/450 km Alerts</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>DE GoBD Änderungsprotokoll + SHA-256</td>
+              <td class="win">Built-in + Vision OCR Seal</td>
+              <td>Yes (Cloud)</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Data Privacy</td>
+              <td class="win">100% On-Device SwiftData</td>
+              <td>Cloud GPS Server</td>
+              <td>US Cloud Server</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2 class="section-title">Transparent Pricing — 85% Less Than OBD Dongles</h2>
+      <p class="section-sub">Start free with 25 trips/month. Upgrade only when you need unlimited trips &amp; official SHA-256 audit exports.</p>
+      <div class="grid-3">
+        <div class="card pricing-card">
+          <h3>Monthly Pro</h3>
+          <div class="price">€4.99<span style="font-size:1rem;color:var(--muted);">/mo</span></div>
+          <div class="price-sub">7-day free trial</div>
+          <p>Unlimited trips · Sealed Belastingdienst &amp; GoBD PDF/CSV · Multi-vehicle · Cancel anytime</p>
+        </div>
+        <div class="card pricing-card featured">
+          <span class="badge">Best Value · Save 33%</span>
+          <h3 style="margin-top:10px;">Yearly Pro</h3>
+          <div class="price">€39.99<span style="font-size:1rem;color:var(--muted);">/yr</span></div>
+          <div class="price-sub">Just €3.33/mo · 14-day free trial</div>
+          <p>Full tax-year protection · Compare to €300+/yr OBD hardware subscriptions</p>
+        </div>
+        <div class="card pricing-card">
+          <h3>Lifetime Pro</h3>
+          <div class="price">€69.99<span style="font-size:1rem;color:var(--muted);"> once</span></div>
+          <div class="price-sub">No recurring subscription</div>
+          <p>One-time payment · Own TripProof EU Pro forever · All future tax updates included</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 TripProof EU · Rob Barneveld · 100% On-Device Privacy</div>
+      <div style="display:flex;gap:18px;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support &amp; FAQ</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function switchMode(mode) {
+      document.getElementById('panel-nl').style.display = mode === 'nl' ? 'grid' : 'none';
+      document.getElementById('panel-de').style.display = mode === 'de' ? 'grid' : 'none';
+      document.getElementById('tab-nl').classList.toggle('active', mode === 'nl');
+      document.getElementById('tab-de').classList.toggle('active', mode === 'de');
+    }
+    function calcNL() {
+      const price = Math.max(0, Number(document.getElementById('nl-price').value) || 0);
+      const power = document.getElementById('nl-power').value;
+      const km = Math.max(0, Number(document.getElementById('nl-km').value) || 0);
+      const tax = Number(document.getElementById('nl-tax').value) || 0.495;
+      const gross = power === 'EV'
+        ? Math.min(price, 30000) * 0.17 + Math.max(0, price - 30000) * 0.22
+        : price * 0.22;
+      const exceeded = km > 500;
+      const net = exceeded ? 0 : gross * tax;
+      const rem = Math.max(0, 500 - km);
+      const pct = Math.min(100, (km / 500) * 100);
+      const netFmt = '€' + Math.round(net).toLocaleString();
+      document.getElementById('nl-savings').textContent = netFmt + ' / yr';
+      const st = document.getElementById('nl-status');
+      const bar = document.getElementById('nl-bar');
+      const cta = document.getElementById('nl-cta');
+      bar.style.width = pct + '%';
+      if (exceeded) {
+        st.textContent = 'EXCEEDED · Over 500 km limit — bijtelling applies!';
+        st.style.color = 'var(--crimson)'; bar.style.background = 'var(--crimson)';
+        cta.textContent = 'Prevent This Next Tax Year · €3.33/mo →';
+      } else if (km >= 450) {
+        st.textContent = 'CRITICAL · Only ' + rem + ' km remaining!';
+        st.style.color = 'var(--crimson)'; bar.style.background = 'var(--crimson)';
+        cta.textContent = 'Protect ' + netFmt + '/yr Now · €3.33/mo →';
+      } else if (km >= 350) {
+        st.textContent = 'WARNING · ' + rem + ' km remaining under 500 km';
+        st.style.color = 'var(--amber)'; bar.style.background = 'var(--amber)';
+        cta.textContent = 'Protect ' + netFmt + '/yr for €3.33/mo →';
+      } else {
+        st.textContent = 'SAFE · ' + rem + ' km remaining under 500 km limit';
+        st.style.color = 'var(--teal)'; bar.style.background = 'var(--teal)';
+        cta.textContent = 'Protect ' + netFmt + '/yr for €3.33/mo →';
+      }
+      document.getElementById('nl-gross').textContent = 'Gross bijtelling avoided: €' + Math.round(gross).toLocaleString() + ' / yr';
+    }
+    function calcDE() {
+      const blp = Math.max(0, Number(document.getElementById('de-blp').value) || 0);
+      const power = document.getElementById('de-power').value;
+      const commute = Math.max(0, Number(document.getElementById('de-commute').value) || 0);
+      const cost = Math.max(0, Number(document.getElementById('de-cost').value) || 0);
+      const share = Math.min(100, Math.max(0, Number(document.getElementById('de-share').value) || 0)) / 100;
+      const taxRate = Number(document.getElementById('de-tax').value) || 0.42;
+      const roundedBLP = Math.floor(blp / 100) * 100;
+      const mult = power === 'ICE' ? 1.0 : (power === 'PHEV' ? 0.5 : (blp <= 70000 ? 0.25 : 0.5));
+      const onePct = roundedBLP * (0.01 * mult + 0.0003 * mult * commute) * 12;
+      const fb = cost * share;
+      const diff = onePct - fb;
+      const sav = Math.max(0, diff * taxRate);
+      const maxVal = Math.max(onePct, fb, 1);
+      document.getElementById('de-bar-1').style.width = Math.max(5, (onePct / maxVal) * 100) + '%';
+      document.getElementById('de-bar-fb').style.width = Math.max(5, (fb / maxVal) * 100) + '%';
+      const savFmt = '€' + Math.round(sav).toLocaleString();
+      document.getElementById('de-savings').textContent = diff > 0 ? 'Save ' + savFmt + ' / yr' : '1%-Regel cheaper';
+      document.getElementById('de-rec').textContent = diff > 0
+        ? 'Fahrtenbuch wins vs. ' + mult + '%-Regel'
+        : '1%-Regel wins for this private share';
+      document.getElementById('de-breakdown').textContent =
+        '1%-Regel: €' + Math.round(onePct).toLocaleString() + '/yr · Fahrtenbuch: €' + Math.round(fb).toLocaleString() + '/yr (at ' + Math.round(taxRate * 100) + '% tax)';
+      document.getElementById('de-cta').textContent = diff > 0
+        ? 'Lock in ' + savFmt + '/yr for €3.33/mo →'
+        : 'Start 14-Day Free Trial · €3.33/mo →';
+    }
+    calcNL();
+    calcDE();
+  </script>
+</body>
+</html>
