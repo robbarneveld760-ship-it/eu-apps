@@ -3,162 +3,254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuoteVoice EU — Offline Voice-to-Quote in Under a Minute, SEPA EPC-QR &amp; EU E-Invoices</title>
-  <meta name="description" content="Speak your job in under a minute offline in your work van. Instant PDF quotes &amp; invoices with scannable SEPA EPC-QR and EU ZUGFeRD 2.3 &amp; Peppol BIS 3.0 XML." />
-  <link rel="stylesheet" href="styles.css" />
+  <title>QuoteVoice EU — Speak Your Job, Create Quotes and Invoices</title>
+  <meta name="description" content="Turn a spoken or typed job summary into a PDF quote or invoice with a SEPA payment QR code. For tradespeople and freelancers on iPhone and iPad. Start free with 3 documents a month." />
+  <meta name="theme-color" content="#f5f4ec" />
+  <link rel="canonical" href="https://robbarneveld760-ship-it.github.io/eu-apps/quotevoice/" />
+  <link rel="icon" href="assets/icon.png" type="image/png" />
+  <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="landing.css?v=5" />
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <a class="brand" href="index.html"><span class="brand-dot"></span> QuoteVoice EU</a>
-      <div class="nav-links">
-        <a href="#demo">Live Demo</a>
-        <a href="#features">EU Compliance</a>
-        <a href="#pricing">Pricing</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-      </div>
-    </nav>
+  <main>
+  <div class="top">
+    <header class="wrap">
+      <nav aria-label="Main">
+        <a class="brand" href="index.html"><img src="assets/icon.png" width="38" height="38" alt="" />QuoteVoice EU</a>
+        <div class="nav-links">
+          <a class="nav-section" href="#how">How it works</a>
+          <a class="nav-section" href="#features">Features</a>
+          <a class="nav-price" href="#pricing">Pricing</a>
+          <a href="support.html">Support</a>
+        </div>
+      </nav>
+    </header>
 
-    <section class="hero">
-      <div>
-        <div class="badge">100% Offline • iOS 17+ • ZUGFeRD &amp; Peppol Ready</div>
-        <h1>Speak your job in <span>under a minute</span>. Send a SEPA-QR invoice before you leave the driveway.</h1>
-        <p class="lead">Built for European tradespeople &amp; solo contractors. Offline voice-to-quote in NL, DE, EN, FR &amp; ES with scannable SEPA EPC-QR codes and one-tap EU e-invoicing — at a third of Invoice Simple's price.</p>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="badge"><span class="dot"></span>Coming soon to iPhone and iPad</div>
+        <h1><span class="hl">Speak your job.</span><span class="hl accent">Send polished quotes.</span></h1>
+        <p class="lead">Turn your job summary into priced line items, review every detail and share a professional quote or invoice. Built for tradespeople and freelancers across Europe.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#demo">Try Interactive SEPA &amp; Voice Demo</a>
-          <a class="btn btn-secondary" href="#pricing">See Fair EU Pricing</a>
+          <a class="btn btn-primary" href="#how">See how it works <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11m-4-5 5 5-5 5"/></svg></a>
+          <a class="btn btn-secondary" href="#pricing">View pricing</a>
         </div>
+        <ul class="hero-points">
+          <li class="check">3 free documents a month</li>
+          <li class="check">No account needed</li>
+        </ul>
       </div>
-      <div class="hero-card">
-        <div class="badge" style="margin-bottom:10px">Example Spoken Quote (NL)</div>
-        <p style="font-style:italic;color:#e2e8f0;margin-bottom:16px">“Offerte voor Familie Jansen, 4 uur elektra à 68 euro, 3 stopcontacten 15 euro, 21% btw”</p>
-        <div class="line-row"><span>4 uur × Elektra</span><strong>€272.00</strong></div>
-        <div class="line-row"><span>3 st × Stopcontacten</span><strong>€45.00</strong></div>
-        <div class="line-row"><span>21% BTW</span><strong>€66.57</strong></div>
-        <div class="total-bar"><span>PDF + SEPA EPC-QR + XML</span><span>€383.57</span></div>
-      </div>
-    </section>
-
-    <section id="demo" class="section">
-      <h2 class="section-title">Interactive Voice-Quote &amp; SEPA EPC-QR Preview</h2>
-      <p class="section-sub">Test the exact parsing and EPC069-12 SEPA QR payload logic that powers QuoteVoice EU offline on iPhone.</p>
-      <div class="demo-wrap">
-        <div class="card">
-          <div class="sample-pills">
-            <button class="pill" data-sample="nl">NL Elektra</button>
-            <button class="pill" data-sample="de">DE Sanitär</button>
-            <button class="pill" data-sample="be">BE Peppol Reverse Charge</button>
-            <button class="pill" data-sample="en">EN Lighting Quote</button>
-          </div>
-          <label for="demo-transcript">Spoken Quote / Invoice Transcript</label>
-          <textarea id="demo-transcript" rows="3">Offerte voor Familie Jansen, 4 uur elektra à 68 euro, 3 stopcontacten 15 euro, 21% btw</textarea>
-
-          <label for="demo-seller">Your Company Name</label>
-          <input id="demo-seller" value="Van Dijk Elektra BV" />
-
-          <label for="demo-iban">Your IBAN (<span id="iban-status">Checking...</span>)</label>
-          <input id="demo-iban" value="NL91 ABNA 0417 1643 00" />
-        </div>
-
-        <div class="card">
-          <div id="parsed-header" class="badge" style="margin-bottom:12px">QUOTE</div>
-          <div id="parsed-lines"></div>
-          <div class="total-bar">
-            <span>Grand Total (incl. VAT)</span>
-            <span id="parsed-total">€0.00</span>
-          </div>
-          <div class="qr-preview">
-            <canvas id="qr-canvas" class="qr-canvas" width="100" height="100"></canvas>
-            <div style="flex:1;min-width:0">
-              <div class="tab-bar" style="margin-top:0;margin-bottom:8px">
-                <button class="tab-btn active" id="tab-epc" type="button">SEPA EPC-QR Payload</button>
-                <button class="tab-btn" id="tab-xml" type="button">ZUGFeRD 2.3 XML</button>
-              </div>
-              <pre id="epc-payload" class="code-box"></pre>
-            </div>
-          </div>
-        </div>
+      <div class="hero-visual">
+        <figure class="phone hero-phone-left"><img src="assets/quotevoice-dictation.webp" width="600" height="1283" alt="QuoteVoice EU dictation screen with a job summary and recognised quote" /></figure>
+        <figure class="phone hero-phone-right"><img src="assets/quotevoice-invoice-qr.webp" width="600" height="1219" alt="QuoteVoice EU invoice with a preview of the PDF and its SEPA payment QR code" /></figure>
       </div>
     </section>
-
-    <section id="features" class="section">
-      <h2 class="section-title">Built for European Tax &amp; E-Invoicing Mandates</h2>
-      <p class="section-sub">US invoice apps ignore SEPA QR codes and EU XML mandates. QuoteVoice EU ships them out of the box.</p>
-      <div class="grid-3">
-        <div class="card">
-          <div class="feature-icon">QR</div>
-          <h3>SEPA EPC-QR on Every PDF</h3>
-          <p style="color:var(--slate-400);margin-top:8px">Strict EPC069-12 v002 payload with ISO 13616 mod-97 IBAN validation. Clients scan and pay in 2 seconds from any EU banking app.</p>
-        </div>
-        <div class="card">
-          <div class="feature-icon">XML</div>
-          <h3>ZUGFeRD 2.3 &amp; Peppol 3.0</h3>
-          <p style="color:var(--slate-400);margin-top:8px">One-tap EN 16931 CrossIndustryInvoice XML for Germany's E-Rechnungspflicht and UBL 2.1 XML for Belgium's 2026 Peppol mandate.</p>
-        </div>
-        <div class="card">
-          <div class="feature-icon">EU</div>
-          <h3>KOR, §19 UStG &amp; Reverse Charge</h3>
-          <p style="color:var(--slate-400);margin-top:8px">Automatic 0% VAT enforcement and mandatory legal text for Dutch KOR, German Kleinunternehmer, and intra-EU B2B Reverse Charge.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="compare" class="section">
-      <h2 class="section-title">Why European Tradespeople Switch</h2>
-      <p class="section-sub">Stop paying €220/year for US invoice apps that still miss SEPA QR codes and EU e-invoicing.</p>
-      <div class="card" style="overflow-x:auto">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Capability</th>
-              <th>QuoteVoice EU</th>
-              <th>Invoice Simple</th>
-              <th>EU Accounting SaaS</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Offline Voice-to-Quote (< 1 min)</td><td class="win">Included (5 languages)</td><td class="lose">No</td><td class="lose">No</td></tr>
-            <tr><td>SEPA EPC-QR on Every PDF</td><td class="win">Included (Free &amp; Pro)</td><td class="lose">Missing</td><td class="lose">Paid add-on</td></tr>
-            <tr><td>ZUGFeRD 2.3 &amp; Peppol BIS 3.0 XML</td><td class="win">1-Tap Export (Pro)</td><td class="lose">Missing</td><td class="win">Yes (€20–€35/mo)</td></tr>
-            <tr><td>NL KOR / DE §19 UStG / Reverse Charge</td><td class="win">Built-in</td><td class="lose">Manual</td><td class="win">Yes</td></tr>
-            <tr><td>Unlimited Annual Price</td><td class="win">€39.99/yr (or €69.99 Lifetime)</td><td class="lose">€219.99/yr ($14.99/mo cap)</td><td class="lose">€240–€420/yr</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="pricing" class="section">
-      <h2 class="section-title">Honest Pricing. Zero Cloud Lock-in.</h2>
-      <p class="section-sub">Start free with 3 documents every month. Upgrade anytime for unlimited power.</p>
-      <div class="grid-3">
-        <div class="card price-card">
-          <h3>Free</h3>
-          <div class="price">€0 <span>/ forever</span></div>
-          <p style="color:var(--slate-400);margin-bottom:14px">Up to 3 quotes or invoices per month, offline voice capture, and SEPA EPC-QR PDFs.</p>
-        </div>
-        <div class="card price-card featured">
-          <div class="badge" style="margin-bottom:8px">Most Popular • Save 44%</div>
-          <h3>Pro Yearly</h3>
-          <div class="price">€39.99 <span>/ year</span></div>
-          <p style="color:var(--slate-400);margin-bottom:14px">Unlimited quotes &amp; invoices, ZUGFeRD 2.3 &amp; Peppol UBL XML export, custom logo &amp; accent color. (Or €5.99/mo)</p>
-        </div>
-        <div class="card price-card">
-          <h3>Pro Lifetime</h3>
-          <div class="price">€69.99 <span>one-time</span></div>
-          <p style="color:var(--slate-400);margin-bottom:14px">Pay once, own QuoteVoice EU Pro forever. No recurring subscription, 100% on-device.</p>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <span>© 2026 QuoteVoice EU — Built for European Tradespeople</span>
-      <div>
-        <a href="privacy.html">Privacy Policy</a> &nbsp;•&nbsp;
-        <a href="support.html">Support</a>
-      </div>
-    </footer>
   </div>
-  <script src="demo.js"></script>
+
+  <section class="language-strip" aria-label="Dictation languages">
+    <div class="wrap language-inner">
+      <p>Dictate in <strong>five languages</strong></p>
+      <ul>
+        <li lang="nl">Nederlands</li><li lang="en">English</li><li lang="de">Deutsch</li><li lang="fr">Français</li><li lang="es">Español</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" class="section wrap"><span id="demo"></span>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps to a<br class="desktop-br" /> professional PDF</h2>
+      </div>
+      <p>Designed for electricians, plumbers, painters, other tradespeople and freelancers.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="step-media"><figure class="phone"><img loading="lazy" src="assets/quotevoice-dictation.webp" width="600" height="1283" alt="Dictating a quote in QuoteVoice EU" /></figure></div>
+        <div class="step-copy">
+          <span class="num">01</span>
+          <h3>Describe the job</h3>
+          <p>Dictate up to 30 seconds per recording, or type the job yourself. Include the client, hours, materials, prices and VAT.</p>
+        </div>
+      </article>
+      <article class="step">
+        <div class="step-media"><figure class="phone"><img loading="lazy" src="assets/quotevoice-invoice-qr.webp" width="600" height="1219" alt="Reviewing and sharing an invoice PDF" /></figure></div>
+        <div class="step-copy">
+          <span class="num">02</span>
+          <h3>Review and share</h3>
+          <p>Check the recognised lines before saving a quote or invoice. Preview the A4 PDF, then share it using your iPhone or iPad.</p>
+        </div>
+      </article>
+      <article class="step">
+        <div class="step-media"><figure class="phone"><img loading="lazy" src="assets/quotevoice-convert.webp" width="600" height="1205" alt="A saved quote with the option to convert it to an invoice" /></figure></div>
+        <div class="step-copy">
+          <span class="num">03</span>
+          <h3>Convert quotes to invoices</h3>
+          <p>Convert a quote into a numbered invoice with the same line items. The original quote stays saved as accepted.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">European invoicing</p>
+          <h2>Clear invoices with<br class="desktop-br" /> European payment details</h2>
+        </div>
+        <p>Save your company profile, IBAN and default VAT settings once, and reuse them when creating documents.</p>
+      </div>
+
+      <div class="feature-main">
+        <div class="feature-visual"><figure class="tablet"><img loading="lazy" src="assets/quotevoice-ipad-invoice.webp" width="1000" height="1183" alt="QuoteVoice EU on iPad showing the invoice list alongside an invoice and its PDF preview" /></figure></div>
+        <div class="feature-list">
+          <article class="feature">
+            <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 21h3M20 18v3"/></svg></span>
+            <div>
+              <h3>SEPA payment QR code</h3>
+              <p>Save a valid IBAN and your PDFs include an EPC-QR code with your payment details, the amount and the document number. Included in Free and Pro.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9.5 12h6M9.5 16h6"/></svg></span>
+            <div>
+              <h3>E-invoice XML export <span class="tag">Pro</span></h3>
+              <p>Export EN 16931 CII XML using the ZUGFeRD / Factur-X profile, or Peppol BIS Billing 3.0 UBL 2.1 XML, and share the file yourself.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span>
+            <div>
+              <h3>VAT options for your work</h3>
+              <p>Use standard VAT or choose Dutch KOR, German Kleinunternehmer (§19 UStG) or EU reverse charge. These special options apply 0% VAT and print the corresponding notice.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap overview">
+    <div class="overview-copy">
+      <p class="eyebrow">Your business at a glance</p>
+      <h2>All your clients<br /> and documents<br class="desktop-br" /> in one overview</h2>
+      <p>Save your clients, see paid invoices and open quotes on your dashboard, and find any document by client name or document number.</p>
+      <ul class="tick-list">
+        <li class="check">Mark invoices as sent or paid</li>
+        <li class="check">Add your own logo and accent colour with Pro</li>
+        <li class="check">Use the app interface in 12 languages</li>
+      </ul>
+    </div>
+    <div class="overview-visual">
+      <figure class="phone"><img loading="lazy" src="assets/quotevoice-dashboard.webp" width="600" height="1254" alt="QuoteVoice EU dashboard showing monthly invoices and recent activity" /></figure>
+      <figure class="phone"><img loading="lazy" src="assets/quotevoice-documents.webp" width="600" height="1233" alt="QuoteVoice EU list of quotes and invoices with search" /></figure>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing"><span id="compare"></span>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Pricing</p>
+          <h2>Start free.<br class="desktop-br" /> Upgrade when you grow.</h2>
+        </div>
+        <p>Create up to 3 quotes or invoices each month at no cost. Every Pro plan includes unlimited documents, XML export and custom PDF branding.</p>
+      </div>
+      <div class="prices">
+        <article class="price-card">
+          <h3>Free</h3>
+          <p class="plan-intro">For occasional documents</p>
+          <div class="price">€0</div>
+          <p class="period">no payment</p>
+          <ul class="tick-list">
+            <li class="check">3 documents per month</li>
+            <li class="check">Voice and typed documents</li>
+            <li class="check">PDF with SEPA payment QR</li>
+          </ul>
+          <p class="plan-foot">Includes a “Created with QuoteVoice EU” footer on PDFs.</p>
+        </article>
+        <article class="price-card">
+          <h3>Pro Monthly</h3>
+          <p class="plan-intro">Billed every month</p>
+          <div class="price">€5.99</div>
+          <p class="period">per month</p>
+          <ul class="tick-list">
+            <li class="check">Unlimited quotes and invoices</li>
+            <li class="check">CII and Peppol XML export</li>
+            <li class="check">Your logo and accent colour</li>
+          </ul>
+        </article>
+        <article class="price-card featured">
+          <h3>Pro Yearly</h3>
+          <p class="plan-intro">Billed every year</p>
+          <div class="price">€39.99</div>
+          <p class="period">per year</p>
+          <ul class="tick-list">
+            <li class="check">Unlimited quotes and invoices</li>
+            <li class="check">CII and Peppol XML export</li>
+            <li class="check">Your logo and accent colour</li>
+          </ul>
+        </article>
+        <article class="price-card">
+          <h3>Pro Lifetime</h3>
+          <p class="plan-intro">One-time purchase</p>
+          <div class="price">€69.99</div>
+          <p class="period">one payment</p>
+          <ul class="tick-list">
+            <li class="check">Unlimited quotes and invoices</li>
+            <li class="check">CII and Peppol XML export</li>
+            <li class="check">Your logo and accent colour</li>
+          </ul>
+        </article>
+      </div>
+      <div class="mobile-pro"><strong>Every Pro plan includes</strong><ul class="tick-list"><li class="check">Unlimited quotes and invoices</li><li class="check">CII and Peppol XML export</li><li class="check">Your own logo and PDF accent colour</li></ul></div><p class="pricing-note">Purchases are handled by Apple through the App Store, which shows the price for your region before you buy. Monthly and yearly plans renew automatically unless you cancel at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+    </div>
+  </section>
+
+  <section id="faq" class="section wrap faq-section">
+    <div class="faq-intro">
+      <p class="eyebrow">Questions</p>
+      <h2>Before you get started</h2>
+      <p>More help is available on our <a href="support.html">support page</a>.</p>
+    </div>
+    <div class="faqs">
+      <details open>
+        <summary>Does dictation need internet?</summary>
+        <p>If your device supports on-device speech recognition for the selected language, QuoteVoice EU uses it. Otherwise, Apple’s standard speech recognition is used, which may send audio to Apple and need an internet connection. You can always type the job summary instead.</p>
+      </details>
+      <details>
+        <summary>Where does the app store my data?</summary>
+        <p>QuoteVoice EU saves your company profile, clients and documents locally on your iPhone or iPad. You don’t need to create an account. When you share a document, you choose where it goes through the iOS share sheet. Read the <a href="privacy.html">privacy policy</a> for details.</p>
+      </details>
+      <details>
+        <summary>Which languages can I dictate in?</summary>
+        <p>Dictation is available in Dutch, English, German, French and Spanish, with up to 30 seconds per recording. The app interface is available in 12 languages.</p>
+      </details>
+      <details>
+        <summary>When can I download QuoteVoice EU?</summary>
+        <p>QuoteVoice EU is coming soon for iPhone and iPad with iOS 17 or later. It is not yet available on the App Store.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="closing">
+      <div>
+        <p class="eyebrow">Coming soon</p>
+        <h2>Give your next quote<br class="desktop-br" /> a professional finish.</h2>
+      </div>
+      <div class="closing-side">
+        <p>For tradespeople and freelancers using iPhone or iPad.</p>
+        <a class="btn btn-light" href="support.html">Questions? Visit support</a>
+      </div>
+    </section>
+  </div>
+    </main>
+  <footer class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" width="30" height="30" alt="" />QuoteVoice EU</a>
+    <span>© 2026 Rob Barneveld</span>
+    <div><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></div>
+  </footer>
 </body>
 </html>

@@ -3,28 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support — QuoteVoice EU</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Support &amp; FAQ — QuoteVoice EU</title>
+  <meta name="theme-color" content="#f5f4eb" />
+  <link rel="icon" href="assets/icon.png" type="image/png" />
+  <link rel="stylesheet" href="landing.css?v=5" />
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <a class="brand" href="index.html"><span class="brand-dot"></span> QuoteVoice EU</a>
+  <header class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="index.html"><img src="assets/icon.png" width="38" height="38" alt="" />QuoteVoice EU</a>
       <div class="nav-links"><a href="index.html">Home</a><a href="privacy.html">Privacy</a></div>
     </nav>
-    <section class="section">
-      <div class="card" style="max-width:780px;margin:0 auto">
-        <h1 style="font-size:2rem;margin-bottom:12px">Support &amp; FAQ</h1>
-        <h3 style="margin:16px 0 6px">How do I make the SEPA EPC-QR code appear on my PDF?</h3>
-        <p style="color:var(--slate-400)">Open <strong>Settings → SEPA EPC-QR Banking</strong> and enter a valid European IBAN. QuoteVoice EU validates the ISO 13616 checksum in real time and automatically embeds the scannable QR code on every PDF.</p>
-        <h3 style="margin:16px 0 6px">Which EU e-invoice formats are supported?</h3>
-        <p style="color:var(--slate-400)">QuoteVoice EU Pro exports both <strong>ZUGFeRD 2.3 / EN 16931 CII XML</strong> (for German E-Rechnungspflicht) and <strong>Peppol BIS Billing 3.0 UBL 2.1 XML</strong> (for Belgian 2026 B2B &amp; EU Peppol networks).</p>
-        <h3 style="margin:16px 0 6px">How do I restore my Pro purchase?</h3>
-        <p style="color:var(--slate-400)">Tap <strong>Upgrade → Restore Purchases</strong> in Settings. Your Apple ID entitlements sync automatically.</p>
-        <h3 style="margin:16px 0 6px">Need personal help?</h3>
-        <p style="color:var(--slate-400)">Contact Rob Barneveld at <a href="mailto:robbyrobby23@hotmail.com">robbyrobby23@hotmail.com</a> (NL / DE / EN).</p>
+  </header>
+  <main class="wrap legal">
+    <article>
+      <p class="eyebrow">QuoteVoice EU</p>
+      <h1>Support &amp; FAQ</h1>
+      <p>Find answers to common questions about QuoteVoice EU, or contact us for help.</p>
+      <div class="legal-grid">
+      <section><h2>How do I add a SEPA payment QR code to my PDF?</h2>
+      <p>Open <strong>Settings</strong> and enter a valid IBAN under <strong>SEPA payment QR (bank details)</strong>. If no valid IBAN is saved, the PDF asks you to add one instead of showing a QR code.</p></section>
+
+      <section><h2>Which languages support dictation?</h2>
+      <p>You can dictate in Dutch, English, German, French and Spanish, for up to 30 seconds per recording. Allow microphone and speech recognition access when prompted. You can also type or edit the job summary yourself.</p></section>
+
+      <section><h2>Which e-invoice formats can I export?</h2>
+      <p>QuoteVoice EU Pro exports EN 16931 CII XML using the ZUGFeRD / Factur-X profile and Peppol BIS Billing 3.0 UBL 2.1 XML. The app creates an XML file that you can share yourself.</p></section>
+
+      <section><h2>How do I restore my Pro purchase?</h2>
+      <p>Open <strong>Settings</strong>, tap <strong>Upgrade</strong>, then tap <strong>Restore purchases</strong> on the Pro screen. Restoring purchases connects to Apple's App Store.</p></section>
+
+      <section><h2>How do I manage a subscription?</h2>
+      <p>Manage or cancel monthly and yearly subscriptions in your App Store account settings. The Lifetime plan is a one-time purchase.</p></section>
+
+      <section class="contact"><h2>Need personal help?</h2>
+      <p>Contact Rob Barneveld at <a href="mailto:robbyrobby23@hotmail.com">robbyrobby23@hotmail.com</a>. You can write in Dutch, German or English.</p></section>
       </div>
-    </section>
-  </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" width="30" height="30" alt="" />QuoteVoice EU</a>
+    <span>© 2026 Rob Barneveld</span>
+    <div><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></div>
+  </footer>
 </body>
 </html>
